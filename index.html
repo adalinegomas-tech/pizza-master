@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pizza Master – Hot. Fresh. Loaded.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+
+  <!-- ===================== LOADER ===================== -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-pizza">🍕</div>
+      <div class="loader-text">Pizza Master</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">🍕</span>
+        <span class="logo-text">Pizza<span class="accent">Master</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#deals" class="nav-link">Deals</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartToggle">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <img src="https://novellum-filestore-mcp.s3.us-east-2.amazonaws.com/atxp:atxp_acct_rHb3ud7GM4MRvGxvklNWC/92fc5a32-9286-4607-a5ee-08131fb2db94.png" alt="Pizza Hero" class="hero-img"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content" data-animate="fade-up">
+      <div class="hero-badge">🔥 Fresh From The Oven</div>
+      <h1 class="hero-title">
+        Hot. Fresh.<br/>
+        <span class="hero-accent">Loaded Pizza.</span>
+      </h1>
+      <p class="hero-sub">Handcrafted with premium ingredients. Delivered fast. Every slice is a masterpiece.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">
+          <i data-lucide="shopping-bag"></i> Order Now
+        </a>
+        <a href="#menu" class="btn btn-outline">
+          <i data-lucide="book-open"></i> View Menu
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">50K+</span><span class="stat-lbl">Happy Customers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">30+</span><span class="stat-lbl">Menu Items</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4.9★</span><span class="stat-lbl">Average Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES BAR ===================== -->
+  <section class="features-bar">
+    <div class="features-container">
+      <div class="feature-item" data-animate="fade-up">
+        <i data-lucide="flame"></i>
+        <div><strong>Stone-Baked</strong><span>Crispy Every Time</span></div>
+      </div>
+      <div class="feature-item" data-animate="fade-up" data-delay="100">
+        <i data-lucide="truck"></i>
+        <div><strong>30-Min Delivery</strong><span>Hot At Your Door</span></div>
+      </div>
+      <div class="feature-item" data-animate="fade-up" data-delay="200">
+        <i data-lucide="leaf"></i>
+        <div><strong>Fresh Ingredients</strong><span>Sourced Daily</span></div>
+      </div>
+      <div class="feature-item" data-animate="fade-up" data-delay="300">
+        <i data-lucide="shield-check"></i>
+        <div><strong>Hygiene Certified</strong><span>Safe & Clean</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEALS SECTION ===================== -->
+  <section id="deals" class="deals-section">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-tag">💥 Limited Time</span>
+      <h2 class="section-title">Hot Deals & Combos</h2>
+      <p class="section-sub">Unbeatable value. Maximum flavor. Order before it's gone!</p>
+    </div>
+    <div class="deals-grid" id="dealsGrid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ===================== MENU SECTION ===================== -->
+  <section id="menu" class="menu-section">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-tag">🍕 Our Menu</span>
+      <h2 class="section-title">Crafted With Passion</h2>
+      <p class="section-sub">Every item made fresh to order. Pick your favorites and customize to taste.</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filter" id="categoryFilter">
+      <button class="filter-btn active" data-cat="all">🍽️ All Items</button>
+      <button class="filter-btn" data-cat="pizza">🍕 Pizzas</button>
+      <button class="filter-btn" data-cat="deals">💥 Deals</button>
+      <button class="filter-btn" data-cat="sides">🍟 Sides</button>
+      <button class="filter-btn" data-cat="drinks">🥤 Drinks</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="menu-grid" id="menuGrid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT SECTION ===================== -->
+  <section id="about" class="about-section">
+    <div class="about-container">
+      <div class="about-image-wrap" data-animate="fade-right">
+        <img src="https://novellum-filestore-mcp.s3.us-east-2.amazonaws.com/atxp:atxp_acct_rHb3ud7GM4MRvGxvklNWC/92fc5a32-9286-4607-a5ee-08131fb2db94.png" alt="About Pizza Master" class="about-img"/>
+        <div class="about-badge-float">
+          <span class="badge-num">10+</span>
+          <span class="badge-txt">Years of Flavor</span>
+        </div>
+      </div>
+      <div class="about-content" data-animate="fade-left">
+        <span class="section-tag">🍕 Our Story</span>
+        <h2 class="section-title">Born From a Love<br/>of <span class="accent">Perfect Pizza</span></h2>
+        <p>Pizza Master started in 2014 with a single wood-fired oven and a dream — to serve the most flavorful, freshest pizza in town. What began as a small neighborhood kitchen has grown into a beloved brand trusted by thousands.</p>
+        <p>Every dough ball is hand-stretched. Every sauce is slow-simmered. Every topping is premium quality. We don't cut corners — we just cut slices.</p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <i data-lucide="award"></i>
+            <span>Award-Winning Recipes</span>
+          </div>
+          <div class="highlight-item">
+            <i data-lucide="users"></i>
+            <span>Family-Owned & Operated</span>
+          </div>
+          <div class="highlight-item">
+            <i data-lucide="heart"></i>
+            <span>Made With Love, Always</span>
+          </div>
+        </div>
+        <a href="#menu" class="btn btn-primary">Explore Our Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT SECTION ===================== -->
+  <section id="contact" class="contact-section">
+    <div class="section-header" data-animate="fade-up">
+      <span class="section-tag">📍 Find Us</span>
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-sub">We're always ready to take your order. Reach out anytime!</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card" data-animate="fade-up">
+        <div class="contact-icon"><i data-lucide="phone"></i></div>
+        <h3>Call Us</h3>
+        <p>+1 (555) PIZZA-01</p>
+        <p>+1 (555) PIZZA-02</p>
+        <a href="tel:+15557499201" class="btn btn-outline btn-sm">Call Now</a>
+      </div>
+      <div class="contact-card featured" data-animate="fade-up" data-delay="100">
+        <div class="contact-icon whatsapp"><i data-lucide="message-circle"></i></div>
+        <h3>WhatsApp Order</h3>
+        <p>Fastest way to order! Send us a message directly on WhatsApp.</p>
+        <a href="https://wa.me/15557499201?text=Hi%20Pizza%20Master!%20I'd%20like%20to%20place%20an%20order." target="_blank" class="btn btn-whatsapp">
+          <i data-lucide="message-circle"></i> Chat on WhatsApp
+        </a>
+      </div>
+      <div class="contact-card" data-animate="fade-up" data-delay="200">
+        <div class="contact-icon"><i data-lucide="map-pin"></i></div>
+        <h3>Visit Us</h3>
+        <p>123 Crust Lane, Pizza District</p>
+        <p>New York, NY 10001</p>
+        <a href="https://maps.google.com" target="_blank" class="btn btn-outline btn-sm">Get Directions</a>
+      </div>
+    </div>
+    <div class="hours-bar" data-animate="fade-up">
+      <div class="hours-item"><i data-lucide="clock"></i><span><strong>Mon–Fri:</strong> 11:00 AM – 11:00 PM</span></div>
+      <div class="hours-divider"></div>
+      <div class="hours-item"><i data-lucide="clock"></i><span><strong>Sat–Sun:</strong> 10:00 AM – 12:00 AM</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-text large">🍕 Pizza<span class="accent">Master</span></span>
+        <p>Hot. Fresh. Loaded. Every single time.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i data-lucide="instagram"></i></a>
+          <a href="#" class="social-link"><i data-lucide="facebook"></i></a>
+          <a href="#" class="social-link"><i data-lucide="twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#deals">Deals</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Menu</h4>
+        <a href="#menu">Pizzas</a>
+        <a href="#menu">Combos</a>
+        <a href="#menu">Sides</a>
+        <a href="#menu">Drinks</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Info</h4>
+        <p><i data-lucide="phone"></i> +1 (555) PIZZA-01</p>
+        <p><i data-lucide="map-pin"></i> 123 Crust Lane, NY</p>
+        <p><i data-lucide="mail"></i> hello@pizzamaster.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Pizza Master. All rights reserved. Made with 🍕 and ❤️</p>
+    </div>
+  </footer>
+
+  <!-- ===================== CART SIDEBAR ===================== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i data-lucide="shopping-cart"></i> Your Order</h3>
+      <button class="cart-close" id="cartClose"><i data-lucide="x"></i></button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="empty-icon">🍕</div>
+        <p>Your cart is empty</p>
+        <span>Add some delicious items!</span>
+      </div>
+      <div id="cartItems"></div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal">
+        <span>Subtotal</span><span id="cartSubtotal">$0.00</span>
+      </div>
+      <div class="cart-delivery">
+        <span>Delivery Fee</span><span>$2.99</span>
+      </div>
+      <div class="cart-total">
+        <span>Total</span><span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary full-width" id="checkoutBtn">
+        <i data-lucide="credit-card"></i> Proceed to Checkout
+      </button>
+      <button class="btn btn-ghost full-width" id="clearCartBtn">
+        <i data-lucide="trash-2"></i> Clear Cart
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================== CHECKOUT MODAL ===================== -->
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="modal" id="checkoutModal">
+      <div class="modal-header">
+        <h3>🍕 Complete Your Order</h3>
+        <button class="modal-close" id="modalClose"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary-mini" id="orderSummaryMini"></div>
+        <form id="checkoutForm">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="custName" placeholder="John Doe" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="custPhone" placeholder="+1 555 000 0000" required/>
+          </div>
+          <div class="form-group">
+            <label>Delivery Address *</label>
+            <textarea id="custAddress" placeholder="Enter your full delivery address..." rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Special Instructions</label>
+            <textarea id="custNotes" placeholder="Any special requests? Extra cheese? No onions?" rows="2"></textarea>
+          </div>
+          <div class="form-total-display">
+            <span>Order Total:</span>
+            <span id="modalTotal" class="modal-total-price">$0.00</span>
+          </div>
+          <button type="submit" class="btn btn-whatsapp full-width large">
+            <i data-lucide="message-circle"></i> Place Order via WhatsApp
+          </button>
+          <p class="modal-note">* You'll be redirected to WhatsApp with your full order details pre-filled.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MOBILE ORDER BAR ===================== -->
+  <div class="mobile-order-bar" id="mobileOrderBar">
+    <div class="mob-cart-info">
+      <span id="mobCartCount">0 items</span>
+      <span id="mobCartTotal">$0.00</span>
+    </div>
+    <button class="btn btn-primary" id="mobCheckoutBtn">
+      <i data-lucide="shopping-bag"></i> View Order
+    </button>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMsg">Added to cart!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
